@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Global Multi-Layer Cinematic Blurred Background
+   Deep Black + Subtle White & Platinum Silver Ambient Glow + Particles
+   ========================================================================== */
+
+:root {
+  --stage-width: clamp(280px, 34vw, 540px);
+  --stage-height: clamp(340px, 44vw, 660px);
+  --stage-perspective: 1200px;
+}
+
+.cinematic-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #080b12;
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 0%,
+    #0e1526 0%,
+    #080b12 56%,
+    #05070c 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cinematic-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Base uploaded black particle stage blended cleanly over #080B12 deep dark navy */
+.layer-uploaded-bg {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background-color: #080b12;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.82;
+  mix-blend-mode: screen;
+  filter: blur(2.2px) brightness(0.95) contrast(1.06);
+  transform: scale(1.03);
+}
+
+/* Subtle dark navy, soft electric blue & platinum silver ambient depth glows */
+.layer-ambient-auras {
+  z-index: 2;
+  inset: -8%;
+  background:
+    radial-gradient(
+      ellipse 46% 42% at 18% 20%,
+      rgba(0, 140, 255, 0.085) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 44% 40% at 82% 24%,
+      rgba(56, 189, 248, 0.06) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 52% 40% at 50% 84%,
+      rgba(148, 163, 184, 0.06) 0%,
+      transparent 72%
+    );
+  filter: blur(44px);
+  animation: auraFloat 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Subtle frosted dark-navy depth veil keeping backdrop legible across all sections */
+.layer-depth-veil {
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    rgba(8, 11, 18, 0.2) 0%,
+    rgba(4, 7, 14, 0.54) 100%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Slow floating particle canvas */
+.layer-particle-canvas {
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Prepared 3D stage mount */
+.layer-assembly-stage {
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  perspective: var(--stage-perspective);
+  transform-style: preserve-3d;
+}
+
+.assembly-stage-mount {
+  position: relative;
+  width: var(--stage-width);
+  height: var(--stage-height);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+@keyframes auraFloat {
+  0% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate3d(1.5%, -1.2%, 0) scale(1.03);
+  }
+  100% {
+    opacity: 0.82;
+    transform: translate3d(-1.2%, 1%, 0) scale(1.01);
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --stage-width: clamp(240px, 46vw, 440px);
+    --stage-height: clamp(300px, 56vw, 540px);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --stage-width: min(78vw, 320px);
+    --stage-height: min(96vw, 400px);
+  }
+
+  .layer-uploaded-bg {
+    background-position: center bottom;
+  }
+}
+
+@media (max-width: 380px) {
+  .code-parallax-slot {
+    max-width: calc(100vw - 1rem);
+  }
+
+  .code-floating-text {
+    font-size: 0.56rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-ambient-auras {
+    animation: none;
+  }
+}
+
+/* --- Theme Transitions & Light Mode Liquid Glass Backdrop --- */
+.cinematic-viewport,
+.layer-uploaded-bg,
+.layer-ambient-auras,
+.layer-depth-veil {
+  transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] .cinematic-viewport {
+  background-color: #f5f7fb;
+  background: radial-gradient(
+    ellipse 95% 75% at 50% 0%,
+    #ffffff 0%,
+    #f5f7fb 54%,
+    #ecf0f8 100%
+  );
+}
+
+[data-theme='light'] .layer-uploaded-bg {
+  opacity: 0;
+  mix-blend-mode: normal;
+}
+
+[data-theme='light'] .layer-ambient-auras {
+  background:
+    radial-gradient(
+      52% 44% at 18% 18%,
+      rgba(59, 130, 246, 0.085) 0%,
+      rgba(147, 197, 253, 0.05) 45%,
+      transparent 76%
+    ),
+    radial-gradient(
+      50% 42% at 84% 22%,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(219, 234, 254, 0.32) 48%,
+      transparent 78%
+    ),
+    radial-gradient(
+      58% 46% at 50% 82%,
+      rgba(96, 165, 250, 0.08) 0%,
+      rgba(226, 232, 240, 0.3) 52%,
+      transparent 80%
+    );
+  opacity: 0.95;
+}
+
+[data-theme='light'] .layer-depth-veil {
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(245, 247, 251, 0.44) 68%,
+      rgba(232, 238, 248, 0.56) 100%
+    );
+}
+
+/* ==========================================================================
+   Full-Screen Static Code Backdrop (Strictly Behind Content · 17% Opacity)
+   Pure static text only — zero animations, blur, glow, boxes, or lines
+   ========================================================================== */
+.layer-code-backdrop {
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.code-parallax-slot {
+  position: absolute;
+}
+
+/* Shared borderless static typography base at exact 17% opacity */
+.code-floating-text,
+.code-floating-token {
+  display: inline-block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', SFMono-Regular,
+    Menlo, Consolas, monospace;
+  white-space: nowrap;
+  opacity: 0.17;
+  filter: none;
+  text-shadow: none;
+  animation: none;
+}
+
+/* Code snippets preserving existing sizes */
+.code-floating-text {
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+.code-floating-text.depth-far {
+  font-size: clamp(0.6rem, 0.78vw, 0.74rem);
+}
+
+.code-floating-text.depth-mid {
+  font-size: clamp(0.7rem, 0.92vw, 0.88rem);
+}
+
+.code-floating-text.depth-near {
+  font-size: clamp(0.8rem, 1.08vw, 1.02rem);
+  font-weight: 500;
+}
+
+/* Static symbols, operators & keywords preserving existing sizes */
+.code-floating-token {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.code-floating-token.depth-far {
+  font-size: clamp(0.78rem, 1.05vw, 1.05rem);
+}
+
+.code-floating-token.depth-mid {
+  font-size: clamp(0.92rem, 1.3vw, 1.28rem);
+}
+
+.code-floating-token.depth-near {
+  font-size: clamp(1.06rem, 1.6vw, 1.54rem);
+}
+
+/* Preserved Existing Code Colors (No Glow, No Blur) */
+.tone-blue {
+  color: rgba(147, 197, 253, 0.88);
+}
+
+.tone-cyan {
+  color: rgba(165, 243, 252, 0.86);
+}
+
+.tone-silver {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+/* Preserved Light Mode Code Colors (No Glow, No Blur) */
+[data-theme='light'] .tone-blue {
+  color: rgba(29, 78, 216, 0.62);
+}
+
+[data-theme='light'] .tone-cyan {
+  color: rgba(3, 105, 161, 0.62);
+}
+
+[data-theme='light'] .tone-silver {
+  color: rgba(71, 85, 105, 0.56);
+}
+
+@media (max-width: 768px) {
+  .is-desktop-only {
+    display: none;
+  }
+
+  .code-parallax-slot {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  .code-floating-text {
+    font-size: clamp(0.56rem, 2.7vw, 0.68rem);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .code-floating-token {
+    font-size: clamp(0.76rem, 3.6vw, 0.92rem);
+  }
+
+  /* Mobile GPU optimization: skip full-viewport backdrop-filter & heavy infinite aura re-blur */
+  .layer-depth-veil {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .layer-ambient-auras {
+    filter: blur(22px);
+    animation: none;
+    will-change: auto;
+  }
+}

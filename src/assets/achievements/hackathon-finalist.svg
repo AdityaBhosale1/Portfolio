@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#1b1d24" />
+      <stop offset="55%" stop-color="#0d0e13" />
+      <stop offset="100%" stop-color="#060709" />
+    </radialGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" rx="24" fill="url(#bg)" />
+  <rect x="24" y="24" width="752" height="552" rx="18" fill="none" stroke="url(#silver)" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="38" y="38" width="724" height="524" rx="14" fill="url(#sheen)" stroke="#ffffff" stroke-opacity="0.12" stroke-dasharray="6 6" />
+
+  <!-- Ambient subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <line x1="400" y1="60" x2="400" y2="540" />
+    <line x1="80" y1="300" x2="720" y2="300" />
+    <circle cx="400" cy="245" r="145" fill="none" />
+    <circle cx="400" cy="245" r="98" fill="none" stroke-opacity="0.12" />
+  </g>
+
+  <!-- Minimalist Silver Trophy Emblem -->
+  <g transform="translate(400 238)" fill="none" stroke="url(#silver)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-46,-54 H46 V-12 C46,24 22,48 0,48 C-22,48 -46,24 -46,-12 Z" fill="#ffffff" fill-opacity="0.06" />
+    <path d="M-46,-42 H-70 C-74,-42 -76,-30 -70,-16 C-64,-2 -54,6 -46,6" />
+    <path d="M46,-42 H70 C74,-42 76,-30 70,-16 C64,-2 54,6 46,6" />
+    <line x1="0" y1="48" x2="0" y2="80" />
+    <path d="M-34,82 H34 L42,96 H-42 Z" fill="#ffffff" fill-opacity="0.08" />
+    <polygon points="0,-24 6,-9 22,-9 9,1 14,17 0,7 -14,17 -9,1 -22,-9 -6,-9" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  <text x="400" y="394" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Inter, sans-serif" font-size="28" font-weight="800" letter-spacing="7">HACKATHON FINALIST</text>
+  <text x="400" y="432" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="16" font-weight="500" letter-spacing="3.5">TATA TECHNOLOGIES INNOVENT · 2026</text>
+  <text x="400" y="502" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="13" letter-spacing="2.5">REPLACEABLE PHOTO / CERTIFICATE FRAME</text>
+</svg>

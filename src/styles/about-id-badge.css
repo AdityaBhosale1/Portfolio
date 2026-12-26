@@ -1,0 +1,1113 @@
+/* ==========================================================================
+   About Section — Apple macOS Liquid Glass 3D Identity Badge
+   ========================================================================== */
+
+.about-id-section {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(3.5rem, 6.5vh, 5.5rem);
+  padding-bottom: clamp(4.5rem, 8vh, 6.5rem);
+}
+
+.about-id-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3vh, 2.25rem);
+  padding-top: 0.4rem;
+}
+
+.id-hanging-assembly {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 495px;
+  margin: 0 auto;
+  transform-origin: top center;
+}
+
+.id-floating-cradle {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transform-origin: top center;
+  animation: idBadgeFloat 7.2s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .id-floating-cradle:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes idBadgeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.35deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(0.45deg);
+  }
+}
+
+.id-pendulum-pivot {
+  --glare-x: 28%;
+  --glare-y: 22%;
+  --refract-x: 0px;
+  --refract-y: 0px;
+  --inner-px: 0px;
+  --inner-py: 0px;
+  --shadow-x: 0px;
+  --shadow-y: 38px;
+  --clasp-rz: 0deg;
+
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center center;
+}
+
+/* Soft White + Silver Ambient Depth Aura Behind Card */
+.id-card-ambient-glow {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 94%;
+  height: calc(100% - 56px);
+  transform: translateX(-50%);
+  border-radius: 36px;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 52%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(203, 213, 225, 0.1) 42%,
+    rgba(125, 211, 252, 0.08) 65%,
+    transparent 82%
+  );
+  filter: blur(34px);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .id-pendulum-pivot:hover .id-card-ambient-glow {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.045);
+  }
+}
+
+[data-theme='light'] .id-card-ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 65% at 50% 52%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(148, 163, 184, 0.22) 48%,
+    rgba(59, 130, 246, 0.12) 68%,
+    transparent 84%
+  );
+}
+
+/* --- Red Woven Fabric Lanyard + Metallic Swivel Clasp --- */
+.id-lanyard-unit {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -46px;
+  pointer-events: none;
+  transform-origin: top center;
+  transform: rotate(var(--clasp-rz, 0deg));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-lanyard-strap {
+  position: relative;
+  width: 54px;
+  height: 74px;
+  border-radius: 4px 4px 10px 10px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1.5px,
+      rgba(0, 0, 0, 0.14) 1.5px,
+      rgba(0, 0, 0, 0.14) 3px
+    ),
+    linear-gradient(
+      90deg,
+      #7f1d1d 0%,
+      #dc2626 16%,
+      #ef4444 48%,
+      #dc2626 82%,
+      #7f1d1d 100%
+    );
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.42),
+    inset 0 2px 6px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(153, 27, 27, 0.8);
+}
+
+.id-lanyard-fold {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 6px;
+  height: 10px;
+  border-radius: 3px;
+  border-top: 1px dashed rgba(254, 202, 202, 0.45);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent);
+}
+
+.id-metal-clasp {
+  width: 96px;
+  height: 104px;
+  margin-top: -15px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.48));
+}
+
+/* --- Layer 1: Multi-Layer Apple Liquid Glass Outer Holder --- */
+.id-pvc-sleeve {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  border-radius: 28px;
+  padding: 58px 16px 18px;
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(226, 232, 240, 0.11) 34%,
+    rgba(255, 255, 255, 0.06) 66%,
+    rgba(203, 213, 225, 0.18) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    var(--shadow-x, 0px) var(--shadow-y, 38px) 80px -14px rgba(0, 0, 0, 0.72),
+    0 14px 32px -8px rgba(0, 0, 0, 0.48),
+    0 0 34px rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.1),
+    inset 0 2px 3px rgba(255, 255, 255, 0.78),
+    inset 0 -3px 8px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  transition:
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.id-sleeve-top-refract {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
+  z-index: 6;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 30%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(255, 255, 255, 0.65) 70%,
+    transparent 100%
+  );
+  opacity: 0.85;
+  pointer-events: none;
+  transform: translateX(var(--refract-x, 0px));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .id-pendulum-pivot:hover .id-pvc-sleeve {
+    border-color: rgba(255, 255, 255, 0.86);
+    box-shadow:
+      var(--shadow-x, 0px) calc(var(--shadow-y, 38px) + 6px) 96px -14px rgba(0, 0, 0, 0.82),
+      0 18px 38px -8px rgba(148, 163, 184, 0.2),
+      0 0 42px rgba(255, 255, 255, 0.14),
+      0 0 0 1px rgba(255, 255, 255, 0.36),
+      inset 0 0 0 5px rgba(255, 255, 255, 0.18),
+      inset 0 2px 4px rgba(255, 255, 255, 0.92),
+      inset 0 -3px 10px rgba(15, 23, 42, 0.18);
+  }
+}
+
+[data-theme='light'] .id-pvc-sleeve {
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(241, 245, 249, 0.48) 38%,
+    rgba(248, 250, 252, 0.36) 70%,
+    rgba(226, 232, 240, 0.56) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    var(--shadow-x, 0px) var(--shadow-y, 34px) 72px -14px rgba(15, 23, 42, 0.16),
+    0 12px 28px -6px rgba(30, 58, 138, 0.08),
+    0 0 0 1px rgba(148, 163, 184, 0.45),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.52),
+    inset 0 2px 3px #ffffff,
+    inset 0 -3px 8px rgba(148, 163, 184, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme='light'] .id-pendulum-pivot:hover .id-pvc-sleeve {
+    border-color: #ffffff;
+    box-shadow:
+      var(--shadow-x, 0px) calc(var(--shadow-y, 38px) + 4px) 88px -12px rgba(15, 23, 42, 0.22),
+      0 14px 32px -6px rgba(59, 130, 246, 0.14),
+      0 0 36px rgba(255, 255, 255, 0.65),
+      0 0 0 1px rgba(203, 213, 225, 0.85),
+      inset 0 0 0 5px rgba(255, 255, 255, 0.68),
+      inset 0 2px 4px #ffffff;
+  }
+}
+
+/* Header Punch Holes + Central Oblong Clasp Slot */
+.id-sleeve-header {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  pointer-events: none;
+}
+
+.id-punch-hole {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(8, 11, 18, 0.68);
+  border: 1.5px solid rgba(255, 255, 255, 0.58);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.id-punch-slot {
+  width: 48px;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(8, 11, 18, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='light'] .id-punch-hole,
+[data-theme='light'] .id-punch-slot {
+  background: rgba(219, 227, 240, 0.85);
+  border-color: rgba(148, 163, 184, 0.72);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.18);
+}
+
+/* Molded Glass Seal Seam Above Card */
+.id-pouch-seal-ridge {
+  position: absolute;
+  top: 46px;
+  left: 12px;
+  right: 12px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.74) 50%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+/* --- Layer 2: Recessed Translucent Liquid Glass Inner Card --- */
+.id-inner-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 17px;
+  padding: clamp(1.55rem, 3vw, 2.2rem) clamp(1.35rem, 2.8vw, 1.95rem)
+    clamp(2.4rem, 4.8vw, 3.6rem);
+  background: linear-gradient(
+    158deg,
+    rgba(24, 32, 50, 0.76) 0%,
+    rgba(13, 18, 32, 0.86) 52%,
+    rgba(9, 13, 24, 0.92) 100%
+  );
+  color: #f8fafc;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 16px 36px -8px rgba(0, 0, 0, 0.58),
+    0 0 26px rgba(255, 255, 255, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transform: translate3d(var(--inner-px, 0px), var(--inner-py, 0px), 0);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    color 0.4s ease;
+}
+
+.id-card-glass-refraction {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      320px circle at var(--glare-x) var(--glare-y),
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(226, 232, 240, 0.05) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(226, 232, 240, 0.04) 32%,
+      transparent 60%,
+      rgba(255, 255, 255, 0.07) 100%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.id-card-inner-rim {
+  position: absolute;
+  inset: 1px;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='light'] .id-inner-card {
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(246, 249, 255, 0.78) 54%,
+    rgba(235, 242, 252, 0.84) 100%
+  );
+  color: #0b1324;
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 14px 32px -6px rgba(30, 58, 138, 0.1),
+    0 0 0 1px rgba(203, 213, 225, 0.65),
+    inset 0 1.5px 1px #ffffff,
+    inset 0 -1px 2px rgba(148, 163, 184, 0.14);
+}
+
+[data-theme='light'] .id-card-glass-refraction {
+  background:
+    radial-gradient(
+      320px circle at var(--glare-x) var(--glare-y),
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(203, 213, 225, 0.16) 40%,
+      transparent 72%
+    ),
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(226, 232, 240, 0.18) 34%,
+      transparent 64%
+    );
+}
+
+[data-theme='light'] .id-card-inner-rim {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+/* Subtle Silver-Blue Geometric Edge Detail */
+.id-card-edge-accent {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding-right: 4px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.id-card-edge-accent span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e2e8f0, #60a5fa);
+}
+
+.id-card-edge-accent .id-card-wedge {
+  width: 12px;
+  height: 46px;
+  border-radius: 10px 0 0 10px;
+  background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 55%, #1d4ed8 100%);
+  margin-right: -4px;
+}
+
+.id-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.id-card-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+[data-theme='light'] .id-card-kicker {
+  color: #334155;
+  text-shadow: none;
+}
+
+.id-kicker-char {
+  display: inline-block;
+}
+
+/* Liquid Glass Silver + White Typography for ABOUT ME Heading */
+.id-card-heading {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.22rem, 2vw, 1.52rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.id-heading-char {
+  display: inline-block;
+  background-image: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #e2e8f0 28%,
+    #f8fafc 50%,
+    #cbd5e1 72%,
+    #ffffff 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.28))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  animation: aboutGlassTextShine 7s ease-in-out infinite;
+}
+
+[data-theme='light'] .id-heading-char {
+  background-image: linear-gradient(
+    125deg,
+    #0b1324 0%,
+    #334155 28%,
+    #1e3a8a 50%,
+    #475569 72%,
+    #0b1324 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(15, 23, 42, 0.12));
+}
+
+@keyframes aboutGlassTextShine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.id-card-divider {
+  width: 64%;
+  height: 1px;
+  margin: 1rem auto 1.05rem;
+  transform-origin: center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 232, 240, 0.45),
+    rgba(255, 255, 255, 0.72),
+    rgba(226, 232, 240, 0.45),
+    transparent
+  );
+}
+
+[data-theme='light'] .id-card-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(148, 163, 184, 0.45),
+    rgba(100, 116, 139, 0.65),
+    rgba(148, 163, 184, 0.45),
+    transparent
+  );
+}
+
+.id-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.about-word-slot {
+  display: inline;
+}
+
+.about-word-token {
+  display: inline-block;
+}
+
+.id-card-lead {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.58;
+  color: #f8fafc;
+}
+
+.id-card-copy {
+  margin: 0;
+  font-size: clamp(0.83rem, 1.05vw, 0.91rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+
+[data-theme='light'] .id-card-lead {
+  color: #0b1324;
+}
+
+[data-theme='light'] .id-card-copy {
+  color: #334155;
+}
+
+/* --- Layer 3: Outer Specular Glass Sheen & Crisp Silver Rim --- */
+.id-plastic-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      360px circle at var(--glare-x) var(--glare-y),
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(226, 232, 240, 0.1) 38%,
+      transparent 70%
+    ),
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.05) 26%,
+      transparent 44%,
+      rgba(255, 255, 255, 0.13) 64%,
+      transparent 82%
+    );
+  background-size: 100% 100%, 220% 220%;
+  mix-blend-mode: screen;
+  animation: idPlasticReflectionSweep 9s ease-in-out infinite alternate;
+}
+
+@keyframes idPlasticReflectionSweep {
+  0% {
+    background-position: 0% 0%, 0% 50%;
+    opacity: 0.78;
+  }
+  100% {
+    background-position: 0% 0%, 100% 50%;
+    opacity: 0.98;
+  }
+}
+
+.id-plastic-rim-glint {
+  position: absolute;
+  inset: 6px;
+  z-index: 5;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  pointer-events: none;
+}
+
+.about-badge-footer-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Flanking Vertical Animated Liquid Glass Text & Preserved Tech Badges
+   ========================================================================== */
+.about-badge-arena {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, 480px) minmax(44px, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2.4vw, 2.25rem);
+}
+
+.about-badge-center-slot {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.about-vertical-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(390px, 56vh, 520px);
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.about-vertical-rail.is-left {
+  justify-self: end;
+}
+
+.about-vertical-rail.is-right {
+  justify-self: start;
+}
+
+.about-vertical-viewport {
+  position: relative;
+  height: 100%;
+  padding: 0 0.55rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(203, 213, 225, 0.07) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border: 1px solid rgba(226, 232, 240, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 14%,
+    #000000 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 14%,
+    #000000 86%,
+    transparent 100%
+  );
+}
+
+.about-vertical-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.about-vertical-track.track-up {
+  animation: verticalStreamUp 20s linear infinite;
+}
+
+.about-vertical-track.track-down {
+  animation: verticalStreamDown 20s linear infinite;
+}
+
+.about-vertical-text {
+  display: inline-block;
+  padding: 0.75rem 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Montserrat', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(0.72rem, 1vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 250, 252, 0.35) 0%,
+    rgba(255, 255, 255, 0.94) 32%,
+    rgba(186, 230, 253, 0.9) 50%,
+    rgba(255, 255, 255, 0.94) 68%,
+    rgba(248, 250, 252, 0.35) 100%
+  );
+  background-size: 100% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.28));
+  animation: verticalWriteReveal 4.8s ease-in-out infinite;
+}
+
+.about-vertical-rail.is-left .about-vertical-text {
+  transform: rotate(180deg);
+}
+
+@keyframes verticalStreamUp {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes verticalStreamDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes verticalWriteReveal {
+  0%,
+  100% {
+    background-position: 50% 0%;
+    opacity: 0.72;
+  }
+  50% {
+    background-position: 50% 100%;
+    opacity: 1;
+  }
+}
+
+[data-theme='light'] .about-vertical-viewport {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(241, 245, 249, 0.72) 50%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  border-color: rgba(203, 213, 225, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='light'] .about-vertical-text {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 19, 36, 0.4) 0%,
+    rgba(11, 19, 36, 0.9) 34%,
+    rgba(30, 58, 138, 0.9) 50%,
+    rgba(11, 19, 36, 0.9) 66%,
+    rgba(11, 19, 36, 0.4) 100%
+  );
+  background-size: 100% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(15, 23, 42, 0.14));
+}
+
+.about-badge-tech-row {
+  justify-content: center;
+  max-width: 680px;
+}
+
+.about-vertical-trail {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 110px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.about-vertical-trail.trail-up {
+  animation: verticalTrailUp 5.5s linear infinite;
+}
+
+.about-vertical-trail.trail-down {
+  animation: verticalTrailDown 5.5s linear infinite;
+}
+
+[data-theme='light'] .about-vertical-trail {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.45) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.28);
+}
+
+@keyframes verticalTrailUp {
+  0% {
+    top: 105%;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    top: -30%;
+    opacity: 0;
+  }
+}
+
+@keyframes verticalTrailDown {
+  0% {
+    top: -30%;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+.about-tech-chip-animated {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+/* --- Responsive Tablet & Mobile --- */
+@media (max-width: 768px) {
+  .id-hanging-assembly {
+    max-width: 420px;
+  }
+
+  .id-lanyard-strap {
+    width: 48px;
+    height: 64px;
+  }
+
+  .id-metal-clasp {
+    width: 86px;
+    height: 94px;
+  }
+
+  .id-pvc-sleeve {
+    backdrop-filter: blur(11px) saturate(135%);
+    -webkit-backdrop-filter: blur(11px) saturate(135%);
+  }
+
+  .about-vertical-viewport {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .id-card-ambient-glow {
+    filter: blur(22px);
+  }
+
+  .id-plastic-sheen {
+    animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-badge-arena {
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    gap: 0.4rem;
+  }
+
+  .about-vertical-rail {
+    height: clamp(320px, 48vh, 400px);
+  }
+
+  .about-vertical-viewport {
+    padding: 0 0.2rem;
+  }
+
+  .about-vertical-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-id-section {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .id-hanging-assembly {
+    max-width: 100%;
+    transform: none;
+  }
+
+  .id-lanyard-unit {
+    margin-bottom: -36px;
+  }
+
+  .id-lanyard-strap {
+    width: 40px;
+    height: 52px;
+  }
+
+  .id-metal-clasp {
+    width: 72px;
+    height: 78px;
+    margin-top: -12px;
+  }
+
+  .id-floating-cradle {
+    animation: idBadgeFloatMobile 7.2s ease-in-out infinite;
+  }
+
+  .id-pvc-sleeve {
+    padding: 46px 10px 12px;
+    border-radius: 22px;
+  }
+
+  .id-plastic-rim-glint {
+    border-radius: 17px;
+  }
+
+  .id-inner-card {
+    padding: 1.15rem 0.9rem 1.4rem;
+    border-radius: 13px;
+  }
+
+  .id-sleeve-header {
+    top: 13px;
+    gap: 20px;
+  }
+
+  .id-card-heading {
+    font-size: 1.08rem;
+  }
+
+  .id-card-lead {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .id-card-copy {
+    font-size: 0.78rem;
+    line-height: 1.52;
+  }
+
+  .about-tech-chip {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.78rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-badge-arena {
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    gap: 0.3rem;
+  }
+
+  .about-vertical-rail {
+    height: clamp(280px, 44vh, 350px);
+  }
+
+  .about-vertical-viewport {
+    padding: 0 0.12rem;
+  }
+
+  .about-vertical-text {
+    font-size: 0.54rem;
+    letter-spacing: 0.15em;
+  }
+}
+
+@media (max-width: 360px) {
+  .about-badge-arena {
+    grid-template-columns: 14px minmax(0, 1fr) 14px;
+    gap: 0.22rem;
+  }
+
+  .id-pvc-sleeve {
+    padding: 42px 8px 10px;
+    border-radius: 20px;
+  }
+
+  .id-inner-card {
+    padding: 1rem 0.78rem 1.25rem;
+    border-radius: 12px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .id-pendulum-pivot:active .id-pvc-sleeve {
+    transform: scale(0.992);
+    border-color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+@keyframes idBadgeFloatMobile {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-floating-cradle,
+  .id-plastic-sheen,
+  .id-heading-char,
+  .about-vertical-track.track-up,
+  .about-vertical-track.track-down,
+  .about-vertical-text,
+  .about-vertical-trail.trail-up,
+  .about-vertical-trail.trail-down {
+    animation: none;
+  }
+
+  .id-lanyard-unit,
+  .id-inner-card,
+  .id-sleeve-top-refract,
+  .id-pvc-sleeve,
+  .about-tech-chip-animated {
+    transition: none;
+  }
+}

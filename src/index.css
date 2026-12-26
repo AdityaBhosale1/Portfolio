@@ -1,0 +1,51 @@
+/* Global reset and desktop-first base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #f5f7fb;
+  color: #0b1324;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html,
+body {
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+  background-color: #080b12;
+  color: #f8fafc;
+}
+
+html[data-theme='light'],
+html[data-theme='light'] body {
+  background-color: #f5f7fb;
+  color: #0b1324;
+}
+
+[data-theme='light'] ::selection {
+  background: rgba(59, 130, 246, 0.16);
+  color: #0b1324;
+}
